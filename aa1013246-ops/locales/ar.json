@@ -17,7 +17,21 @@
   "contact": {
     "phone": "+96566023227",
     "whatsapp": "+96566023227",
-    "mapsUrl": "https://maps.app.goo.gl/c92hE7sp38ggkAEZA"
+    "mapsUrl": "https://maps.app.goo.gl/c92hE7sp38ggkAEZA",
+    "address": "54F6+7WP, Al Funaytis، الكويت"
+  },
+  "hours": {
+    "title": "ساعات العمل",
+    "closed": "مغلق",
+    "days": {
+      "mon": "الاثنين",
+      "tue": "الثلاثاء",
+      "wed": "الأربعاء",
+      "thu": "الخميس",
+      "fri": "الجمعة",
+      "sat": "السبت",
+      "sun": "الأحد"
+    }
   },
   "footer": {
     "rights": "جميع الحقوق محفوظة"

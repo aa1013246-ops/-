@@ -17,7 +17,21 @@
   "contact": {
     "phone": "+96566023227",
     "whatsapp": "+96566023227",
-    "mapsUrl": "https://maps.app.goo.gl/c92hE7sp38ggkAEZA"
+    "mapsUrl": "https://maps.app.goo.gl/c92hE7sp38ggkAEZA",
+    "address": "54F6+7WP, Al Funaytis, Kuwait"
+  },
+  "hours": {
+    "title": "Business hours",
+    "closed": "Closed",
+    "days": {
+      "mon": "Monday",
+      "tue": "Tuesday",
+      "wed": "Wednesday",
+      "thu": "Thursday",
+      "fri": "Friday",
+      "sat": "Saturday",
+      "sun": "Sunday"
+    }
   },
   "footer": {
     "rights": "All rights reserved"

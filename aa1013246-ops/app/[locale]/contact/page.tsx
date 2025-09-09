@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import {useTranslations} from 'next-intl';
+import BusinessHours from '@/components/BusinessHours';
 
 export const dynamic = 'force-static';
 
@@ -9,6 +10,7 @@ export default function ContactPage() {
   const phone = c('phone');
   const phoneDigits = phone.replace(/[^\d+]/g, '');
   const waDigits = c('whatsapp').replace(/[^\d+]/g, '');
+  const address = c('address');
   return (
     <main className="mx-auto max-w-4xl px-4 py-12">
       <h1 className="text-2xl md:text-3xl font-semibold text-amber-700 mb-6">{t('call')}</h1>
@@ -24,7 +26,9 @@ export default function ContactPage() {
             {t('map')}
           </Link>
         </p>
+        <p className="text-neutral-700">{address}</p>
       </div>
+      <BusinessHours />
     </main>
   );
 }
