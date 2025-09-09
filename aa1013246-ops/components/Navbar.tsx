@@ -14,6 +14,9 @@ export default function Navbar() {
         </Link>
         <nav className="hidden md:flex items-center gap-6 text-sm">
           <Link href="/" className="hover:text-amber-600">{t('home')}</Link>
+          <Link href="/products" className="hover:text-amber-600">{t('products')}</Link>
+          <Link href="/categories" className="hover:text-amber-600">{t('categories')}</Link>
+          <Link href="/faqs" className="hover:text-amber-600">الأسئلة الشائعة</Link>
           <Link href="/contact" className="hover:text-amber-600">{t('contact')}</Link>
         </nav>
         <LanguageSwitcher />
