@@ -5,6 +5,7 @@ import { Changa } from 'next/font/google';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import FAB from '@/components/FAB';
+import StructuredData from '@/components/StructuredData';
 import '../globals.css';
 
 const changa = Changa({
@@ -23,7 +24,6 @@ export const generateMetadata = async ({params:{locale}}: {params: {locale: stri
   const description = isAr
     ? 'الأعمال الذهبية للاستقدام تقدم حلول متنوعه تناسب جميع الاحتياجات تحت اشراف نخبة من المختصين في مجال الاستقدام'
     : 'Golden Business Recruitment provides diverse solutions to meet all needs.';
-  const base = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000');
   return {
     title: { default: title, template: `%s | ${title}` },
     description,
@@ -40,6 +40,11 @@ export const generateMetadata = async ({params:{locale}}: {params: {locale: stri
       description,
       url: `/${locale}`,
       siteName: title
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description
     }
   };
 };
@@ -53,6 +58,7 @@ export default async function LocaleLayout({
   return (
     <div dir={dir} className={`${changa.variable}`}>
       <NextIntlClientProvider locale={locale} messages={messages}>
+        <StructuredData locale={locale as 'ar'|'en'} />
         <Navbar />
         {children}
         <Footer />
