@@ -1,7 +1,7 @@
 {
   "site": {
-    "name": "Golden Business Recruitment",
-    "description": "Golden Business Recruitment provides diverse solutions to meet all needs under the supervision of specialists with expertise in recruitment."
+    "name": "Golden Business for Recruitment",
+    "description": "Golden Business for Recruitment provides diverse solutions to meet all needs under the supervision of specialists with expertise in recruitment."
   },
   "nav": {
     "home": "Home",
@@ -15,8 +15,8 @@
     "map": "Open our location on Google Maps"
   },
   "contact": {
-    "phone": "+965 66023227",
-    "whatsapp": "+965 66023227",
+    "phone": "+96566023227",
+    "whatsapp": "+96566023227",
     "mapsUrl": "https://maps.app.goo.gl/c92hE7sp38ggkAEZA"
   },
   "footer": {
