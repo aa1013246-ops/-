@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GBRKW Clone (Next.js + Tailwind + i18n)
 
-## Getting Started
+Tech stack: Next.js (App Router), TypeScript, Tailwind CSS, next-intl.
 
-First, run the development server:
+Default locale is Arabic (RTL) with English (LTR) under `/ar` and `/en`.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Development
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- bun install
+- bun run dev
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## i18n
+- Locale routes: `/ar`, `/en` (Arabic is default via middleware)
+- Translations in `locales/ar.json` and `locales/en.json`
+- Language switcher preserves the path
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Floating Action Buttons
+- WhatsApp: `https://wa.me/96566023227`
+- Call: `tel:+96566023227`
+- Rendered globally with safe-area insets and focus rings
 
-## Learn More
+## Contact page
+- Map button opens Google Maps: https://maps.app.goo.gl/c92hE7sp38ggkAEZA
 
-To learn more about Next.js, take a look at the following resources:
+## SEO / Maps readiness
+- Titles, descriptions, Open Graph, and i18n alternates added per locale
+- `next-sitemap` generates `sitemap.xml` and `robots.txt` on build (set `NEXT_PUBLIC_SITE_URL`)
+- LocalBusiness JSON‑LD injected with phone, social links, and Google Maps URL
+- Image optimization via `next/image`, fonts preloaded with `next/font`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Needed from client for Google Maps ranking (GMB)
+- Exact business address (street, building, floor) and city
+- Opening hours
+- Business categories (e.g., Recruitment agency)
+- Photos (exterior/interior/brand) and logo source of truth
+- Short business description in AR/EN (≤ 750 chars)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Add the above to `components/StructuredData.tsx` and footer once confirmed.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment (Vercel)
+1. Set `NEXT_PUBLIC_SITE_URL` to the production domain
+2. `bun run build` (generates sitemap/robots)
+3. Connect repo to Vercel and deploy
