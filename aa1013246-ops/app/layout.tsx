@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Changa } from "next/font/google";
 import "./globals.css";
-import { headers } from "next/headers";
 
 const changa = Changa({
   variable: "--font-changa",
@@ -14,11 +13,11 @@ const changa = Changa({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: {
-    default: "الأعمال الذهبية للإستقدام | Golden Business Recruitment",
-    template: "%s | الأعمال الذهبية للإستقدام",
+    default: "الأعمال الذهبية للأستقدام | Golden Business for Recruitment",
+    template: "%s | الأعمال الذهبية للأستقدام",
   },
   description:
-    "الأعمال الذهبية للاستقدام تقدم حلول متنوعه تناسب جميع الاحتياجات تحت اشراف نخبة من المختصين في مجال الاستقدام",
+    "الأعمال الذهبية للأستقدام تقدم حلول متنوعه تناسب جميع الاحتياجات تحت اشراف نخبة من المختصين في مجال الاستقدام",
   alternates: {
     canonical: "/",
     languages: {
@@ -28,11 +27,11 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    title: "الأعمال الذهبية للإستقدام",
+    title: "الأعمال الذهبية للأستقدام",
     description:
-      "الأعمال الذهبية للاستقدام تقدم حلول متنوعه تناسب جميع الاحتياجات تحت اشراف نخبة من المختصين في مجال الاستقدام",
+      "الأعمال الذهبية للأستقدام تقدم حلول متنوعه تناسب جميع الاحتياجات تحت اشراف نخبة من المختصين في مجال الاستقدام",
     url: "/",
-    siteName: "الأعمال الذهبية للإستقدام",
+    siteName: "الأعمال الذهبية للأستقدام",
   },
   robots: { index: true, follow: true },
   icons: {
@@ -45,7 +44,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Default to Arabic; direction will be adjusted client-side if needed
   return (
     <html lang="ar" dir="rtl">
       <body className={`${changa.variable} antialiased`}>{children}</body>

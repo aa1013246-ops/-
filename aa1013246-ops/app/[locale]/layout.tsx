@@ -20,10 +20,10 @@ export const dynamic = 'force-static';
 
 export const generateMetadata = async ({params:{locale}}: {params: {locale: string}}): Promise<Metadata> => {
   const isAr = locale === 'ar';
-  const title = isAr ? 'الأعمال الذهبية للإستقدام' : 'Golden Business Recruitment';
+  const title = isAr ? 'الأعمال الذهبية للأستقدام' : 'Golden Business for Recruitment';
   const description = isAr
-    ? 'الأعمال الذهبية للاستقدام تقدم حلول متنوعه تناسب جميع الاحتياجات تحت اشراف نخبة من المختصين في مجال الاستقدام'
-    : 'Golden Business Recruitment provides diverse solutions to meet all needs.';
+    ? 'الأعمال الذهبية للأستقدام تقدم حلول متنوعه تناسب جميع الاحتياجات تحت اشراف نخبة من المختصين في مجال الاستقدام'
+    : 'Golden Business for Recruitment provides diverse solutions to meet all needs.';
   return {
     title: { default: title, template: `%s | ${title}` },
     description,

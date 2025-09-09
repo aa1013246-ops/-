@@ -13,7 +13,14 @@ export default function StructuredData({ locale }: { locale: 'ar' | 'en' }) {
       'https://twitter.com/gold_bkw',
       'https://www.tiktok.com/@gbr.kw'
     ],
-    hasMap: 'https://maps.app.goo.gl/c92hE7sp38ggkAEZA'
+    hasMap: 'https://maps.app.goo.gl/c92hE7sp38ggkAEZA',
+    contactPoint: [{
+      '@type': 'ContactPoint',
+      telephone: '+96566023227',
+      contactType: 'customer service',
+      areaServed: 'KW',
+      availableLanguage: ['ar', 'en']
+    }]
   } as const;
 
   return (
