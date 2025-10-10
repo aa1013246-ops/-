@@ -66,7 +66,7 @@ const Dashboard = ({ language, authStatus, onAuthUpdate }) => {
       searchParams.delete('paypal');
       navigate({ search: searchParams.toString() }, { replace: true });
     }
-  }, [searchParams, language, navigate, onAuthUpdate]);
+  }, [searchParams, language, navigate, onAuthUpdate, texts]);
 
   const handleGoogleAuth = () => {
     window.location.href = API_ENDPOINTS.AUTH_GOOGLE;

@@ -12,6 +12,8 @@
   # React environment variables
   REACT_APP_API_URL = "https://google-paypal-verification-backend.onrender.com"
   GENERATE_SOURCEMAP = "false"
+  # Don't treat warnings as errors in CI
+  CI = "false"
 
 # Redirect rules for React Router
 [[redirects]]

@@ -13,7 +13,6 @@ function App() {
   const [authStatus, setAuthStatus] = useState(null);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
-  const location = useLocation();
 
   // النصوص متعددة اللغات
   const texts = {
