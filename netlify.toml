@@ -5,10 +5,10 @@
   command = "cd client && npm install && npm run build"
   # Directory to publish (React build output)
   publish = "client/build"
-  # Node.js version
-  environment = { NODE_VERSION = "18" }
 
 [build.environment]
+  # Node.js version
+  NODE_VERSION = "18"
   # React environment variables
   REACT_APP_API_URL = "https://google-paypal-verification-backend.onrender.com"
   GENERATE_SOURCEMAP = "false"
