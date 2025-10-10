@@ -1,240 +1,191 @@
-# Google-PayPal Email Verification PoC
+# 🔐 Google-PayPal Email Verification PoC
 
-نموذج أولي (Proof of Concept) لمقارنة البريد الإلكتروني بين Google و PayPal مع نظام الموافقة والتفويض الخطي.
+مشروع إثبات المفهوم (PoC) للتحقق من تطابق البريد الإلكتروني بين Google و PayPal بعد الحصول على موافقة خطية صريحة.
 
 ## 📋 المواصفات
 
-### الميزات الرئيسية
-- ✅ مصادقة Google OAuth (scope: email, profile)
-- ✅ مصادقة PayPal OAuth (scope: email)
-- ✅ مقارنة البريد الإلكتروني بين الخدمتين
-- ✅ نظام موافقة خطية صريحة (AR/EN)
-- ✅ سجل تدقيق شامل مع timestamps
-- ✅ تقارير JSON/PDF قابلة للتحميل
-- ✅ حذف البيانات الحساسة
-- ✅ واجهة مستخدم متعددة اللغات
+### الميزات الأساسية:
+- ✅ **نظام الموافقة الخطية** باللغتين العربية والإنجليزية
+- ✅ **مصادقة Google OAuth** (scope: email, profile)
+- ✅ **مصادقة PayPal OAuth** (scope: email) - محاكاة للتجربة
+- ✅ **مقارنة البريد الإلكتروني** بين الخدمتين
+- ✅ **سجل التدقيق الشامل** مع timestamps و consent_id
+- ✅ **تقارير JSON/PDF** قابلة للتحميل
+- ✅ **حماية البيانات** - حذف فوري للـ access tokens
 
-### النتائج المحتملة
-- `linked`: البريد الإلكتروني متطابق
-- `not_linked`: البريد الإلكتروني غير متطابق  
-- `no_consent`: لا توجد موافقة أو مصادقة ناقصة
+### API Endpoints:
+- `GET /auth/google` - مصادقة Google
+- `GET /auth/google/callback` - callback Google
+- `GET /auth/paypal` - مصادقة PayPal
+- `GET /auth/paypal/callback` - callback PayPal
+- `POST /api/verify` - التحقق من تطابق البريد
+- `GET /api/report/:id` - تحميل التقارير
 
-## 🚀 التشغيل السريع
+## 🚀 تشغيل المشروع محلياً
 
 ### المتطلبات المسبقة
-- Node.js (v16 أو أحدث)
+- Node.js (v14 أو أحدث)
 - npm أو yarn
-- حسابات Google و PayPal للمطورين
 
-### 1. تحميل وتثبيت التبعيات
+### خطوات التشغيل
+
+1. **استنساخ المستودع:**
 ```bash
 git clone <repository-url>
 cd google-paypal-verification-poc
-npm run install-all
 ```
 
-### 2. إعداد متغيرات البيئة
-
-انسخ ملف `.env.example` إلى `.env` في مجلد `server`:
+2. **تثبيت تبعيات الخادم:**
 ```bash
-cp server/.env.example server/.env
+cd server
+npm install
 ```
 
-قم بتحديث الملف بالقيم الصحيحة:
+3. **تثبيت تبعيات العميل:**
+```bash
+cd ../client
+npm install
+```
+
+4. **إعداد متغيرات البيئة:**
+إنشاء ملف `.env` في مجلد `server`:
 ```env
-# Google OAuth Configuration
+# Google OAuth
 GOOGLE_CLIENT_ID=your_google_client_id_here
 GOOGLE_CLIENT_SECRET=your_google_client_secret_here
 
-# PayPal OAuth Configuration  
+# PayPal OAuth
 PAYPAL_CLIENT_ID=your_paypal_client_id_here
 PAYPAL_CLIENT_SECRET=your_paypal_client_secret_here
 PAYPAL_SANDBOX=true
 
-# Server Configuration
-PORT=5000
+# Session
 SESSION_SECRET=your_session_secret_here
-CLIENT_URL=http://localhost:3000
 
-# Environment
-NODE_ENV=development
+# URLs
+CLIENT_URL=http://localhost:3001
 ```
 
-### 3. تشغيل التطبيق
+5. **تشغيل الخادم:**
 ```bash
-npm run dev
+cd server
+npm start
 ```
 
-سيتم تشغيل:
-- Backend على: http://localhost:5000
-- Frontend على: http://localhost:3000
-
-## ⚙️ إعداد OAuth
-
-### Google OAuth Setup
-
-1. اذهب إلى [Google Cloud Console](https://console.cloud.google.com/)
-2. أنشئ مشروع جديد أو اختر مشروع موجود
-3. فعّل Google+ API
-4. اذهب إلى "Credentials" > "Create Credentials" > "OAuth 2.0 Client IDs"
-5. اختر "Web application"
-6. أضف Authorized redirect URIs:
-   ```
-   http://localhost:5000/auth/google/callback
-   ```
-7. انسخ Client ID و Client Secret إلى ملف `.env`
-
-### PayPal OAuth Setup
-
-1. اذهب إلى [PayPal Developer Dashboard](https://developer.paypal.com/)
-2. سجل دخول أو أنشئ حساب مطور
-3. اذهب إلى "My Apps & Credentials"
-4. انقر "Create App"
-5. اختر "Default Application" و "Sandbox" للتطوير
-6. في App Features، تأكد من تفعيل "Log In with PayPal"
-7. أضف Return URL:
-   ```
-   http://localhost:5000/auth/paypal/callback
-   ```
-8. انسخ Client ID و Client Secret إلى ملف `.env`
-
-## 🔗 API Endpoints
-
-### Authentication Routes
-- `GET /auth/google` - بدء مصادقة Google
-- `GET /auth/google/callback` - callback لـ Google OAuth
-- `GET /auth/paypal` - بدء مصادقة PayPal  
-- `GET /auth/paypal/callback` - callback لـ PayPal OAuth
-- `GET /auth/status` - التحقق من حالة المصادقة
-- `POST /auth/logout` - تسجيل الخروج
-
-### Verification Routes
-- `POST /api/consent` - تسجيل الموافقة
-- `POST /api/verify` - التحقق من تطابق البريد
-- `GET /api/audit/:consentId` - الحصول على سجل التدقيق
-
-### Report Routes
-- `GET /api/report/:verificationId` - إنشاء تقرير (JSON/PDF)
-- `GET /api/reports` - قائمة التقارير
-- `DELETE /api/cleanup/:consentId` - حذف البيانات الحساسة
-
-## 🏗️ هيكل المشروع
-
+6. **تشغيل العميل (في terminal منفصل):**
+```bash
+cd client
+PORT=3001 npm start
 ```
-├── package.json                 # إعدادات المشروع الرئيسي
-├── server/                      # Backend (Node.js/Express)
-│   ├── package.json
-│   ├── index.js                 # نقطة دخول الخادم
-│   ├── .env.example             # مثال متغيرات البيئة
-│   ├── config/
-│   │   └── passport.js          # إعداد Passport OAuth
-│   └── routes/
-│       ├── auth.js              # مسارات المصادقة
-│       ├── verification.js      # مسارات التحقق
-│       └── reports.js           # مسارات التقارير
-├── client/                      # Frontend (React)
-│   ├── package.json
-│   ├── public/
-│   │   └── index.html
-│   └── src/
-│       ├── index.js             # نقطة دخول React
-│       ├── App.js               # المكون الرئيسي
-│       ├── index.css            # الأنماط الرئيسية
-│       └── components/
-│           ├── ConsentForm.js   # نموذج الموافقة
-│           ├── Dashboard.js     # لوحة المصادقة
-│           └── VerificationResult.js # نتائج التحقق
-└── README.md                    # هذا الملف
+
+7. **فتح التطبيق:**
+افتح المتصفح وانتقل إلى `http://localhost:3001`
+
+## 🌐 نشر التطبيق على Render
+
+### خطوات النشر التلقائي:
+
+1. **رفع الكود إلى GitHub:**
+```bash
+git add .
+git commit -m "Ready for deployment"
+git push origin main
 ```
+
+2. **إنشاء حساب على Render:**
+- اذهب إلى [render.com](https://render.com)
+- سجل دخول باستخدام GitHub
+
+3. **نشر من render.yaml:**
+- في لوحة تحكم Render، اختر "New" → "Blueprint"
+- اربط مستودع GitHub الخاص بك
+- سيقوم Render بقراءة ملف `render.yaml` تلقائياً
+- انقر "Apply" لبدء النشر
+
+4. **إعداد متغيرات البيئة:**
+سيتم إعداد المتغيرات تلقائياً من `render.yaml`، لكن يمكنك تحديث:
+- `GOOGLE_CLIENT_ID` و `GOOGLE_CLIENT_SECRET` بالقيم الحقيقية
+- `PAYPAL_CLIENT_ID` و `PAYPAL_CLIENT_SECRET` بالقيم الحقيقية
+
+### الروابط بعد النشر:
+- **Frontend**: `https://google-paypal-verification-frontend.onrender.com`
+- **Backend API**: `https://google-paypal-verification-backend.onrender.com`
+
+### نشر يدوي (بديل):
+
+#### نشر Backend:
+1. في Render Dashboard: "New" → "Web Service"
+2. اربط GitHub repo
+3. إعدادات:
+   - **Build Command**: `cd server && npm install`
+   - **Start Command**: `cd server && npm start`
+   - **Environment**: Node
+   - **Plan**: Free
+
+#### نشر Frontend:
+1. في Render Dashboard: "New" → "Static Site"
+2. اربط نفس GitHub repo
+3. إعدادات:
+   - **Build Command**: `cd client && npm install && npm run build`
+   - **Publish Directory**: `client/build`
+   - **Environment Variables**: `REACT_APP_API_URL=https://your-backend-url.onrender.com`
+
+## 🧪 اختبار التطبيق
+
+### تدفق الاستخدام:
+1. **املأ نموذج الموافقة** باللغة المفضلة
+2. **حمّل نموذج التفويض** المطلوب
+3. **ادخل معرف الموافقة** الفريد
+4. **اختبر مصادقة Google** (يحتاج OAuth credentials حقيقية)
+5. **اختبر مصادقة PayPal** (يعمل بالمحاكاة)
+6. **شاهد نتيجة المقارنة**: `linked` | `not_linked` | `no_consent`
+7. **حمّل التقارير** بصيغتي JSON أو PDF
+
+### النتائج المتوقعة:
+- `"linked"`: البريد الإلكتروني متطابق بين الخدمتين
+- `"not_linked"`: البريد الإلكتروني غير متطابق
+- `"no_consent"`: لم يتم الحصول على موافقة صحيحة
 
 ## 🔒 الأمان والخصوصية
 
-### حماية البيانات
-- ✅ حذف access tokens فوراً بعد الاستخدام
-- ✅ عدم تخزين البريد الإلكتروني بشكل دائم
-- ✅ تشفير الجلسات
-- ✅ Rate limiting للحماية من الهجمات
-- ✅ Helmet.js للحماية من الثغرات الأمنية
-- ✅ CORS محدود للنطاقات المسموحة
+### حماية البيانات:
+- ✅ حذف فوري لجميع access tokens بعد الاستخدام
+- ✅ عدم تخزين دائم للبيانات الحساسة
+- ✅ تشفير جلسات المستخدمين
+- ✅ سجل تدقيق شامل لجميع العمليات
+- ✅ حماية CORS وRate limiting
 
-### سجل التدقيق
-يتم تسجيل جميع العمليات مع:
-- معرف الموافقة (consent_id)
-- الطوابع الزمنية
-- عنوان IP
-- User Agent
-- نوع العملية
+### متطلبات الموافقة:
+- 📋 نموذج موافقة خطية مطلوب قبل أي عملية
+- 🔐 معرف موافقة فريد لكل جلسة
+- 📝 تسجيل جميع خطوات الموافقة في سجل التدقيق
 
-### حذف البيانات
-```bash
-# حذف جميع البيانات المرتبطة بمعرف موافقة معين
-DELETE /api/cleanup/:consentId
-```
+## 🛠️ التقنيات المستخدمة
 
-## 🌐 الدعم متعدد اللغات
+### Frontend:
+- React 18
+- React Router DOM
+- Axios
+- CSS3 مع دعم RTL
 
-التطبيق يدعم:
-- 🇺🇸 الإنجليزية (English)
-- 🇸🇦 العربية (Arabic)
+### Backend:
+- Node.js
+- Express.js
+- Passport.js (Google & PayPal OAuth)
+- PDFKit (تقارير PDF)
+- Helmet (الأمان)
+- Express Rate Limit
 
-يمكن التبديل بين اللغات باستخدام الزر في أعلى يمين الشاشة.
+### النشر:
+- Render.com (مجاني)
+- GitHub Integration
+- Environment Variables Management
 
-## 🧪 الاختبار
+## 📞 الدعم
 
-### اختبار محلي
-1. تأكد من إعداد OAuth credentials بشكل صحيح
-2. شغّل التطبيق: `npm run dev`
-3. اذهب إلى: http://localhost:3000
-4. اتبع خطوات الموافقة والمصادقة
-5. اختبر التحقق مع بريد متطابق وغير متطابق
-
-### اختبار الـ API
-```bash
-# التحقق من صحة الخادم
-curl http://localhost:5000/health
-
-# التحقق من حالة المصادقة
-curl -b cookies.txt http://localhost:5000/auth/status
-```
-
-## 📝 ملاحظات مهمة
-
-### للإنتاج
-- [ ] استخدم قاعدة بيانات حقيقية بدلاً من Map في الذاكرة
-- [ ] أضف SSL/HTTPS
-- [ ] استخدم Redis لإدارة الجلسات
-- [ ] أضف مراقبة وتسجيل متقدم
-- [ ] فعّل PayPal Live بدلاً من Sandbox
-- [ ] أضف اختبارات وحدة شاملة
-
-### القيود الحالية
-- تخزين البيانات في الذاكرة (يُفقد عند إعادة التشغيل)
-- لا يوجد دعم للمصادقة متعددة العوامل
-- محدود لبريد إلكتروني واحد لكل خدمة
-
-## 🤝 المساهمة
-
-1. Fork المشروع
-2. أنشئ branch للميزة الجديدة (`git checkout -b feature/AmazingFeature`)
-3. Commit التغييرات (`git commit -m 'Add some AmazingFeature'`)
-4. Push إلى Branch (`git push origin feature/AmazingFeature`)
-5. افتح Pull Request
-
-## 📄 الترخيص
-
-هذا المشروع مرخص تحت رخصة MIT - انظر ملف [LICENSE](LICENSE) للتفاصيل.
-
-## 🆘 الدعم
-
-إذا واجهت أي مشاكل:
-
-1. تحقق من إعداد OAuth credentials
-2. تأكد من تشغيل كل من Frontend و Backend
-3. راجع console logs للأخطاء
-4. تأكد من إعداد متغيرات البيئة بشكل صحيح
-
-للمساعدة الإضافية، أنشئ issue في المستودع.
+للمساعدة أو الاستفسارات، يرجى فتح issue في المستودع أو التواصل مع فريق التطوير.
 
 ---
 
-**تحذير**: هذا نموذج أولي للعرض التوضيحي فقط. لا تستخدمه في بيئة الإنتاج بدون مراجعة أمنية شاملة.
+**ملاحظة**: هذا مشروع إثبات مفهوم (PoC) للأغراض التعليمية والتجريبية. للاستخدام في الإنتاج، يُنصح بمراجعة إضافية للأمان والامتثال.
+

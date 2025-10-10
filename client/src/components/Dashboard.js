@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
+import { API_ENDPOINTS } from '../config/api';
 
 const Dashboard = ({ language, authStatus, onAuthUpdate }) => {
   const [loading, setLoading] = useState(false);
@@ -10,7 +11,7 @@ const Dashboard = ({ language, authStatus, onAuthUpdate }) => {
   const [searchParams] = useSearchParams();
 
   // النصوص متعددة اللغات
-  const texts = {
+  const texts = useMemo(() => ({
     en: {
       title: 'Authentication Dashboard',
       description: 'Please authenticate with both Google and PayPal to proceed',
@@ -43,7 +44,7 @@ const Dashboard = ({ language, authStatus, onAuthUpdate }) => {
       successPaypal: 'تمت مصادقة PayPal بنجاح!',
       logout: 'تسجيل الخروج'
     }
-  };
+  }), []);
 
   // التحقق من نجاح المصادقة من URL parameters
   useEffect(() => {
@@ -65,14 +66,14 @@ const Dashboard = ({ language, authStatus, onAuthUpdate }) => {
       searchParams.delete('paypal');
       navigate({ search: searchParams.toString() }, { replace: true });
     }
-  }, [searchParams, language, navigate, onAuthUpdate]);
+  }, [searchParams, language, navigate, onAuthUpdate, texts]);
 
   const handleGoogleAuth = () => {
-    window.location.href = '/auth/google';
+    window.location.href = API_ENDPOINTS.AUTH_GOOGLE;
   };
 
   const handlePayPalAuth = () => {
-    window.location.href = '/auth/paypal';
+    window.location.href = API_ENDPOINTS.AUTH_PAYPAL;
   };
 
   const handleVerification = async () => {
@@ -85,7 +86,7 @@ const Dashboard = ({ language, authStatus, onAuthUpdate }) => {
     setError('');
 
     try {
-      const response = await axios.post('/api/verify');
+      const response = await axios.post(API_ENDPOINTS.VERIFY);
       
       // الانتقال إلى صفحة النتائج مع البيانات
       navigate('/result', { 
@@ -104,7 +105,7 @@ const Dashboard = ({ language, authStatus, onAuthUpdate }) => {
 
   const handleLogout = async () => {
     try {
-      await axios.post('/auth/logout');
+      await axios.post(API_ENDPOINTS.LOGOUT);
       onAuthUpdate();
       navigate('/');
     } catch (error) {

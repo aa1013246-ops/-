@@ -19,9 +19,12 @@ const checkConsent = (req, res, next) => {
 
 // تسجيل الموافقة
 router.post('/consent', (req, res) => {
+  console.log('📝 Consent request received:', req.body);
+  
   const { consentGiven, language = 'en' } = req.body;
   
   if (!consentGiven) {
+    console.log('❌ Consent denied or missing');
     return res.status(400).json({
       error: 'Consent required',
       message: language === 'ar' 
@@ -50,6 +53,8 @@ router.post('/consent', (req, res) => {
   };
   
   auditLogs.set(logEntry.id, logEntry);
+  
+  console.log('✅ Consent recorded successfully:', consentId);
   
   res.json({
     success: true,

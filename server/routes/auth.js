@@ -1,5 +1,6 @@
 const express = require('express');
 const passport = require('passport');
+const { simulatePayPalAuth } = require('../config/passport');
 const router = express.Router();
 
 // Google OAuth routes
@@ -28,31 +29,24 @@ router.get('/google/callback',
   }
 );
 
-// PayPal OAuth routes
-router.get('/paypal',
-  passport.authenticate('paypal', {
-    scope: ['email']
-  })
-);
+// PayPal OAuth routes (محاكاة للتجربة)
+router.get('/paypal', (req, res) => {
+  // محاكاة إعادة توجيه PayPal
+  res.redirect('/auth/paypal/callback');
+});
 
-router.get('/paypal/callback',
-  passport.authenticate('paypal', { failureRedirect: '/login' }),
-  (req, res) => {
-    // حفظ بيانات PayPal في الجلسة
-    req.session.paypalAuth = {
-      email: req.user.email,
-      name: req.user.name,
-      verified: req.user.verified,
-      timestamp: new Date().toISOString()
-    };
-    
-    // حذف access token من الجلسة لأمان إضافي
-    delete req.user.accessToken;
-    
-    // إعادة توجيه إلى الواجهة الأمامية
-    res.redirect(`${process.env.CLIENT_URL}/dashboard?paypal=success`);
-  }
-);
+router.get('/paypal/callback', simulatePayPalAuth, (req, res) => {
+  // حفظ بيانات PayPal في الجلسة
+  req.session.paypalAuth = {
+    email: req.user.email,
+    name: req.user.name,
+    verified: req.user.verified,
+    timestamp: new Date().toISOString()
+  };
+  
+  // إعادة توجيه إلى الواجهة الأمامية
+  res.redirect(`${process.env.CLIENT_URL}/dashboard?paypal=success`);
+});
 
 // تسجيل الخروج
 router.post('/logout', (req, res) => {
