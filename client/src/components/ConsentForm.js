@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import { API_ENDPOINTS } from '../config/api';
 
 const ConsentForm = ({ language, onConsentGiven }) => {
   const [consentGiven, setConsentGiven] = useState(false);
@@ -68,17 +69,37 @@ const ConsentForm = ({ language, onConsentGiven }) => {
     setError('');
 
     try {
-      const response = await axios.post('/api/consent', {
+      console.log('Submitting consent to:', API_ENDPOINTS.CONSENT);
+      const response = await axios.post(API_ENDPOINTS.CONSENT, {
         consentGiven: true,
         language
       });
 
+      console.log('Consent response:', response.data);
+      
       if (response.data.success) {
         onConsentGiven();
+      } else {
+        setError(response.data.message || texts[language].errorSubmit);
       }
     } catch (error) {
       console.error('Error submitting consent:', error);
-      setError(texts[language].errorSubmit);
+      
+      // More detailed error handling
+      if (error.response) {
+        // Server responded with error status
+        const errorMessage = error.response.data?.message || error.response.data?.error;
+        setError(errorMessage || texts[language].errorSubmit);
+        console.error('Server error:', error.response.status, error.response.data);
+      } else if (error.request) {
+        // Request was made but no response received
+        setError('Network error. Please check your connection.');
+        console.error('Network error:', error.request);
+      } else {
+        // Something else happened
+        setError(texts[language].errorSubmit);
+        console.error('Request error:', error.message);
+      }
     } finally {
       setLoading(false);
     }
