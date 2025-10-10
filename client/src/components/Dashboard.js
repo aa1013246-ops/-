@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
+import { API_ENDPOINTS } from '../config/api';
 
 const Dashboard = ({ language, authStatus, onAuthUpdate }) => {
   const [loading, setLoading] = useState(false);
@@ -68,11 +69,11 @@ const Dashboard = ({ language, authStatus, onAuthUpdate }) => {
   }, [searchParams, language, navigate, onAuthUpdate]);
 
   const handleGoogleAuth = () => {
-    window.location.href = '/auth/google';
+    window.location.href = API_ENDPOINTS.AUTH_GOOGLE;
   };
 
   const handlePayPalAuth = () => {
-    window.location.href = '/auth/paypal';
+    window.location.href = API_ENDPOINTS.AUTH_PAYPAL;
   };
 
   const handleVerification = async () => {
@@ -85,7 +86,7 @@ const Dashboard = ({ language, authStatus, onAuthUpdate }) => {
     setError('');
 
     try {
-      const response = await axios.post('/api/verify');
+      const response = await axios.post(API_ENDPOINTS.VERIFY);
       
       // الانتقال إلى صفحة النتائج مع البيانات
       navigate('/result', { 
@@ -104,7 +105,7 @@ const Dashboard = ({ language, authStatus, onAuthUpdate }) => {
 
   const handleLogout = async () => {
     try {
-      await axios.post('/auth/logout');
+      await axios.post(API_ENDPOINTS.LOGOUT);
       onAuthUpdate();
       navigate('/');
     } catch (error) {
