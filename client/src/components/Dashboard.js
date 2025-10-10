@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import { API_ENDPOINTS } from '../config/api';
@@ -11,7 +11,7 @@ const Dashboard = ({ language, authStatus, onAuthUpdate }) => {
   const [searchParams] = useSearchParams();
 
   // النصوص متعددة اللغات
-  const texts = {
+  const texts = useMemo(() => ({
     en: {
       title: 'Authentication Dashboard',
       description: 'Please authenticate with both Google and PayPal to proceed',
@@ -44,7 +44,7 @@ const Dashboard = ({ language, authStatus, onAuthUpdate }) => {
       successPaypal: 'تمت مصادقة PayPal بنجاح!',
       logout: 'تسجيل الخروج'
     }
-  };
+  }), []);
 
   // التحقق من نجاح المصادقة من URL parameters
   useEffect(() => {
